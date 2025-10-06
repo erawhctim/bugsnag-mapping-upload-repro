@@ -1,0 +1,24 @@
+[versions]
+compileSdk = "36"
+minSdk = "28"
+targetSdk = "35"
+agp = "8.13.0"
+kotlin="2.2.20"
+bugsnag = "6.19.0"
+bugsnagPerformance = "2.0.0"
+
+[libraries]
+bugsnagAndroid = { group = "com.bugsnag", name = "bugsnag-android", version.ref = "bugsnag" }
+bugsnagAndroidOkhttp = { group = "com.bugsnag", name = "bugsnag-plugin-android-okhttp", version.ref = "bugsnag" }
+bugsnagPerformance = { group = "com.bugsnag", name = "bugsnag-android-performance", version.ref = "bugsnagPerformance" }
+bugsnagPerformanceAppcompat = { group = "com.bugsnag", name = "bugsnag-android-performance-appcompat", version.ref = "bugsnagPerformance" }
+bugsnagPerformanceCoroutines = { group = "com.bugsnag", name = "bugsnag-android-performance-coroutines", version.ref = "bugsnagPerformance" }
+bugsnagPerformanceOkhttp = { group = "com.bugsnag", name = "bugsnag-android-performance-okhttp", version.ref = "bugsnagPerformance" }
+
+[plugins]
+agpApp = { id = "com.android.application", version.ref = "agp" }
+agpLibrary = { id = "com.android.library", version.ref = "agp" }
+bugsnag = { id = "com.bugsnag.gradle", version = "1.0.0" }
+compose = { id = "org.jetbrains.kotlin.plugin.compose", version.ref = "kotlin" }
+kotlin = { id = "org.jetbrains.kotlin.jvm", version.ref = "kotlin" }
+kotlinAndroid = { id = "org.jetbrains.kotlin.android", version.ref = "kotlin" }

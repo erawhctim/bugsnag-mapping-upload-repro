@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    >
+
+    <application
+        android:name=".App"
+        >
+
+        <meta-data
+          android:name="com.bugsnag.android.API_KEY"
+          android:value="7668d1f65d2e008d835866efd222e6d1" />
+
+    </application>
+</manifest>
