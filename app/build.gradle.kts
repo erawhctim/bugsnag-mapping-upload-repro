@@ -6,7 +6,7 @@ plugins {
     alias(libs.plugins.compose)
 }
 
-bugsnag { apiKey = "7668d1f65d2e008d835866efd222e6d1" }
+bugsnag { apiKey = "{API KEY HERE}" }
 
 android {
     namespace = "org.example"
@@ -24,21 +24,27 @@ android {
         buildFeatures.buildConfig = true
     }
 
+    buildTypes {
+        release {
+            isMinifyEnabled = true
+        }
+    }
+
     flavorDimensions += "environment"
     productFlavors {
         create("dev") {
             applicationIdSuffix = ".dev"
             dimension = "environment"
-            buildConfigField("String", "BUILD_ENVIRONMENT", "Dev")
+            buildConfigField("String", "BUILD_ENVIRONMENT", "\"Dev\"")
         }
         create("staging") {
             applicationIdSuffix = ".staging"
             dimension = "environment"
-            buildConfigField("String", "BUILD_ENVIRONMENT", "Staging")
+            buildConfigField("String", "BUILD_ENVIRONMENT", "\"Staging\"")
         }
         create("production") {
             dimension = "environment"
-            buildConfigField("String", "BUILD_ENVIRONMENT", "Production")
+            buildConfigField("String", "BUILD_ENVIRONMENT", "\"Production\"")
         }
     }
 
@@ -56,8 +62,12 @@ android {
 
 
 dependencies {
+    implementation(platform(libs.androidxComposeBom))
+    implementation(libs.androidxComposeUi)
+    implementation(libs.androidxComposeRuntime)
+    implementation(libs.activityKtx)
+
     implementation(libs.bugsnagAndroid) {
-        // No need to detect NDK crashes since we don't use the NDK
         exclude(group = "com.bugsnag", module = "bugsnag-plugin-android-ndk")
     }
 }

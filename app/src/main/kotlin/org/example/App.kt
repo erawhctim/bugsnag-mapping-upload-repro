@@ -12,7 +12,7 @@ class App: Application() {
 
     Bugsnag.start(this, Configuration.load(this)
       .apply {
-        releaseStage = BuildConfig.BUILD_ENVIRONMENT.name
+        releaseStage = BuildConfig.BUILD_ENVIRONMENT
       }
     )
   }

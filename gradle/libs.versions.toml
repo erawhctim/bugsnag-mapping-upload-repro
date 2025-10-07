@@ -2,18 +2,25 @@
 compileSdk = "36"
 minSdk = "28"
 targetSdk = "35"
+
+androidxComposeBom = "2025.09.01"
 agp = "8.13.0"
 kotlin="2.2.20"
 bugsnag = "6.19.0"
 bugsnagPerformance = "2.0.0"
+activityKtx = "1.11.0"
 
 [libraries]
+androidxComposeBom = { group = "androidx.compose", name = "compose-bom", version.ref = "androidxComposeBom" }
+androidxComposeRuntime = { group = "androidx.compose.runtime", name = "runtime" }
+androidxComposeUi = { group = "androidx.compose.ui", name = "ui" }
 bugsnagAndroid = { group = "com.bugsnag", name = "bugsnag-android", version.ref = "bugsnag" }
 bugsnagAndroidOkhttp = { group = "com.bugsnag", name = "bugsnag-plugin-android-okhttp", version.ref = "bugsnag" }
 bugsnagPerformance = { group = "com.bugsnag", name = "bugsnag-android-performance", version.ref = "bugsnagPerformance" }
 bugsnagPerformanceAppcompat = { group = "com.bugsnag", name = "bugsnag-android-performance-appcompat", version.ref = "bugsnagPerformance" }
 bugsnagPerformanceCoroutines = { group = "com.bugsnag", name = "bugsnag-android-performance-coroutines", version.ref = "bugsnagPerformance" }
 bugsnagPerformanceOkhttp = { group = "com.bugsnag", name = "bugsnag-android-performance-okhttp", version.ref = "bugsnagPerformance" }
+activityKtx = { group = "androidx.activity", name = "activity-ktx", version.ref = "activityKtx" }
 
 [plugins]
 agpApp = { id = "com.android.application", version.ref = "agp" }
